@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shifan Motors</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#1A56DB;--dark:#0F1923;--light:#F4F6FB;--card:#fff;--border:#E2E8F0;--text:#1A202C;--muted:#64748B}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Barlow',sans-serif;background:var(--light);color:var(--text);min-height:100vh}
+/* NAV */
+nav{background:var(--dark);padding:0 2rem;display:flex;align-items:center;justify-content:space-between;height:60px;position:sticky;top:0;z-index:100}
+.logo{display:flex;align-items:center;gap:10px}
+.logo-icon{background:var(--blue);border-radius:8px;width:36px;height:36px;display:flex;align-items:center;justify-content:center}
+.logo-icon svg{width:20px;height:20px;fill:#fff}
+.logo-name{font-family:'Barlow Condensed',sans-serif;font-size:20px;font-weight:700;color:#fff;letter-spacing:1px}
+.logo-name span{color:#60A5FA}
+.nav-links{display:flex;gap:4px}
+.nav-links a{color:#94A3B8;text-decoration:none;font-size:13px;padding:7px 14px;border-radius:6px;cursor:pointer;transition:.2s}
+.nav-links a:hover,.nav-links a.active{background:rgba(255,255,255,.08);color:#fff}
+.nav-cta{background:var(--blue);color:#fff;border:none;padding:8px 18px;border-radius:6px;font-size:13px;font-weight:600;cursor:pointer;font-family:'Barlow',sans-serif;letter-spacing:.3px}
+/* PAGES */
+.page{display:none;padding:2rem;max-width:1100px;margin:0 auto}
+.page.on{display:block}
+/* HERO */
+.hero{background:var(--dark);border-radius:14px;padding:3rem;margin-bottom:2rem;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;right:-60px;top:-60px;width:280px;height:280px;background:var(--blue);opacity:.12;border-radius:50%}
+.hero::after{content:'';position:absolute;right:60px;bottom:-80px;width:180px;height:180px;background:#60A5FA;opacity:.08;border-radius:50%}
+.hero-tag{display:inline-block;background:rgba(96,165,250,.15);color:#60A5FA;border:1px solid rgba(96,165,250,.3);font-size:11px;font-weight:600;padding:4px 12px;border-radius:20px;margin-bottom:16px;letter-spacing:.8px;text-transform:uppercase}
+.hero h1{font-family:'Barlow Condensed',sans-serif;font-size:38px;font-weight:700;color:#fff;line-height:1.1;margin-bottom:12px}
+.hero h1 span{color:#60A5FA}
+.hero p{font-size:15px;color:#94A3B8;margin-bottom:2rem;max-width:420px;line-height:1.6}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn-primary{background:var(--blue);color:#fff;border:none;padding:11px 24px;border-radius:8px;font-size:14px;font-weight:600;cursor:pointer;font-family:'Barlow',sans-serif;transition:.2s}
+.btn-primary:hover{background:#1D4ED8}
+.btn-ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.25);padding:11px 24px;border-radius:8px;font-size:14px;cursor:pointer;font-family:'Barlow',sans-serif;transition:.2s}
+.btn-ghost:hover{border-color:rgba(255,255,255,.6)}
+/* STATS */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:2rem}
+.stat{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.2rem;text-align:center}
+.stat-n{font-family:'Barlow Condensed',sans-serif;font-size:28px;font-weight:700;color:var(--blue)}
+.stat-l{font-size:11px;color:var(--muted);margin-top:4px}
+/* SECTION TITLE */
+.sec-title{font-family:'Barlow Condensed',sans-serif;font-size:22px;font-weight:700;margin-bottom:1.2rem;letter-spacing:.3px;display:flex;align-items:center;gap:8px}
+.sec-title::before{content:'';width:4px;height:20px;background:var(--blue);border-radius:2px;display:inline-block}
+/* SERVICES */
+.svcs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.svc{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.2rem;transition:.2s}
+.svc:hover{border-color:var(--blue);transform:translateY(-2px)}
+.svc-ico{width:44px;height:44px;background:#EFF6FF;border-radius:10px;display:flex;align-items:center;justify-content:center;margin-bottom:12px}
+.svc-ico svg{width:22px;height:22px;stroke:var(--blue);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.svc-name{font-size:14px;font-weight:600;margin-bottom:4px}
+.svc-desc{font-size:12px;color:var(--muted);line-height:1.5;margin-bottom:8px}
+.svc-price{font-size:13px;color:var(--blue);font-weight:600}
+/* PARTS */
+.search-bar{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:.9rem 1.1rem;margin-bottom:1.2rem;display:flex;gap:10px;align-items:center}
+.search-bar input{flex:1;border:none;background:none;font-size:14px;color:var(--text);outline:none;font-family:'Barlow',sans-serif}
+.search-bar select{border:1px solid var(--border);background:var(--light);border-radius:6px;padding:6px 10px;font-size:13px;color:var(--text);cursor:pointer;font-family:'Barlow',sans-serif}
+.search-bar button{background:var(--blue);color:#fff;border:none;padding:8px 18px;border-radius:6px;font-size:13px;cursor:pointer;font-family:'Barlow',sans-serif;font-weight:600}
+.parts-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
+.pcard{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1rem;transition:.2s}
+.pcard:hover{border-color:#93C5FD;box-shadow:0 2px 12px rgba(26,86,219,.08)}
+.pimg{height:72px;background:var(--light);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:32px;margin-bottom:10px}
+.pname{font-size:13px;font-weight:600;margin-bottom:2px}
+.pbrand{font-size:11px;color:var(--muted);margin-bottom:8px}
+.pprice{font-size:15px;font-weight:700;color:var(--blue);margin-bottom:8px}
+.pbadge{display:inline-block;font-size:10px;font-weight:600;padding:3px 8px;border-radius:20px;margin-bottom:8px}
+.in-stock{background:#D1FAE5;color:#065F46}
+.out-stock{background:#FEE2E2;color:#991B1B}
+.padd{width:100%;background:var(--blue);color:#fff;border:none;padding:7px;border-radius:7px;font-size:12px;font-weight:600;cursor:pointer;font-family:'Barlow',sans-serif;transition:.2s}
+.padd:hover{background:#1D4ED8}
+.padd:disabled{background:#94A3B8;cursor:not-allowed}
+/* FORMS */
+.fwrap{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.8rem;max-width:600px}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+.fg{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+.fg label{font-size:12px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}
+.fg input,.fg select,.fg textarea{border:1px solid var(--border);border-radius:8px;padding:10px 12px;font-size:14px;background:var(--light);color:var(--text);outline:none;font-family:'Barlow',sans-serif;transition:.2s}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--blue);background:#fff}
+.fg textarea{resize:vertical;min-height:80px}
+.sbtn{background:var(--blue);color:#fff;border:none;padding:12px;border-radius:8px;font-size:14px;font-weight:700;cursor:pointer;width:100%;font-family:'Barlow',sans-serif;letter-spacing:.3px;transition:.2s}
+.sbtn:hover{background:#1D4ED8}
+.ok-msg{display:none;background:#D1FAE5;color:#065F46;border:1px solid #6EE7B7;border-radius:8px;padding:12px;font-size:13px;font-weight:600;margin-top:12px;text-align:center}
+/* CONTACT */
+.cinfo{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:1.5rem}
+.citem{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.1rem;display:flex;align-items:center;gap:12px}
+.citem-ico{width:40px;height:40px;background:#EFF6FF;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.citem-ico svg{width:20px;height:20px;stroke:var(--blue);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.citem-lbl{font-size:11px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.4px}
+.citem-val{font-size:13px;font-weight:600;margin-top:2px}
+/* FOOTER */
+footer{background:var(--dark);color:#64748B;text-align:center;padding:1.5rem;font-size:13px;margin-top:3rem}
+footer span{color:#60A5FA;font-weight:600}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">
+    <div class="logo-icon">
+      <svg viewBox="0 0 24 24"><path d="M5 17H3a2 2 0 01-2-2v-4a2 2 0 012-2h.5M19 17h2a2 2 0 002-2v-4a2 2 0 00-2-2h-.5M9 17h6M5 9l2-4h10l2 4"/><circle cx="7.5" cy="17.5" r="2.5"/><circle cx="16.5" cy="17.5" r="2.5"/></svg>
+    </div>
+    <div class="logo-name"><span>Shifan</span> Motors</div>
+  </div>
+  <div class="nav-links">
+    <a class="active" onclick="go('home',this)">Home</a>
+    <a onclick="go('parts',this)">Parts</a>
+    <a onclick="go('repairs',this)">Repairs</a>
+    <a onclick="go('quote',this)">Quote</a>
+    <a onclick="go('contact',this)">Contact</a>
+  </div>
+  <button class="nav-cta" onclick="go('repairs',document.querySelectorAll('.nav-links a')[2])">Book Repair</button>
+</nav>
+
+<!-- HOME -->
+<div id="home" class="page on">
+  <div class="hero">
+    <div class="hero-tag">Negombo, Sri Lanka</div>
+    <h1>Your Bike Deserves<br>the <span>Best Care</span></h1>
+    <p>Genuine parts, expert repairs, and fast quotes. Shifan Motors — trusted by riders across the Western Province.</p>
+    <div class="hero-btns">
+      <button class="btn-primary" onclick="go('parts',document.querySelectorAll('.nav-links a')[1])">Browse Parts</button>
+      <button class="btn-ghost" onclick="go('repairs',document.querySelectorAll('.nav-links a')[2])">Book a Repair</button>
+    </div>
+  </div>
+  <div class="stats">
+    <div class="stat"><div class="stat-n">500+</div><div class="stat-l">Parts in stock</div></div>
+    <div class="stat"><div class="stat-n">1,200+</div><div class="stat-l">Happy customers</div></div>
+    <div class="stat"><div class="stat-n">10+</div><div class="stat-l">Years experience</div></div>
+    <div class="stat"><div class="stat-n">All brands</div><div class="stat-l">Honda · Yamaha · Bajaj</div></div>
+  </div>
+  <div class="sec-title">Our Services</div>
+  <div class="svcs">
+    <div class="svc">
+      <div class="svc-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93l-1.41 1.41M4.93 4.93l1.41 1.41M12 2v2M12 20v2M20 12h2M2 12h2M17.66 17.66l-1.41-1.41M6.34 17.66l1.41-1.41"/></svg></div>
+      <div class="svc-name">Engine Repair</div>
+      <div class="svc-desc">Full overhaul, piston replacement, valve work and gaskets</div>
+      <div class="svc-price">From Rs. 3,500</div>
+    </div>
+    <div class="svc">
+      <div class="svc-ico"><svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
+      <div class="svc-name">Electrical</div>
+      <div class="svc-desc">Wiring, battery, lights and starter motor diagnosis</div>
+      <div class="svc-price">From Rs. 1,200</div>
+    </div>
+    <div class="svc">
+      <div class="svc-ico"><svg viewBox="0 0 24 24"><path d="M23 12a11.05 11.05 0 01-22 0zm-5 7a3 3 0 10-6 0"/><path d="M12 7v5l3 3"/></svg></div>
+      <div class="svc-name">Full Service</div>
+      <div class="svc-desc">Oil, filters, chain, brakes and complete inspection</div>
+      <div class="svc-price">From Rs. 2,000</div>
+    </div>
+    <div class="svc">
+      <div class="svc-ico"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg></div>
+      <div class="svc-name">Parts Fitting</div>
+      <div class="svc-desc">Supply and fit any genuine or aftermarket part</div>
+      <div class="svc-price">From Rs. 500</div>
+    </div>
+  </div>
+</div>
+
+<!-- PARTS -->
+<div id="parts" class="page">
+  <div class="sec-title">Parts Catalog</div>
+  <div class="search-bar">
+    <svg width="16" height="16" viewBox="0 0 24 24" stroke="#94A3B8" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+    <input type="text" id="ps" placeholder="Search parts — brake pad, chain, filter..." oninput="fp()">
+    <select id="pb" onchange="fp()">
+      <option value="">All brands</option>
+      <option>Honda</option><option>Yamaha</option><option>Bajaj</option><option>TVS</option>
+    </select>
+    <button onclick="fp()">Search</button>
+  </div>
+  <div class="parts-grid" id="pg"></div>
+</div>
+
+<!-- REPAIRS -->
+<div id="repairs" class="page">
+  <div class="sec-title">Book a Repair</div>
+  <div class="fwrap">
+    <div class="frow">
+      <div class="fg"><label>Your name</label><input type="text" placeholder="e.g. Kasun Perera"></div>
+      <div class="fg"><label>Phone number</label><input type="tel" placeholder="07X XXX XXXX"></div>
+    </div>
+    <div class="frow">
+      <div class="fg"><label>Bike brand</label>
+        <select><option>Honda</option><option>Yamaha</option><option>Bajaj</option><option>TVS</option><option>Hero</option><option>Other</option></select>
+      </div>
+      <div class="fg"><label>Model</label><input type="text" placeholder="e.g. CB125R, FZ, Pulsar"></div>
+    </div>
+    <div class="frow">
+      <div class="fg"><label>Service type</label>
+        <select><option>Full service</option><option>Engine repair</option><option>Electrical</option><option>Brakes &amp; suspension</option><option>Chain &amp; sprocket</option><option>Parts fitting</option><option>Other</option></select>
+      </div>
+      <div class="fg"><label>Preferred date</label><input type="date"></div>
+    </div>
+    <div class="fg"><label>Problem description</label><textarea placeholder="Describe the issue with your bike..."></textarea></div>
+    <button class="sbtn" onclick="sub('b-ok')">Confirm Booking</button>
+    <div class="ok-msg" id="b-ok">✓ Booking confirmed! We'll call you soon to confirm the time.</div>
+  </div>
+</div>
+
+<!-- QUOTE -->
+<div id="quote" class="page">
+  <div class="sec-title">Request a Quote</div>
+  <div class="fwrap">
+    <div class="frow">
+      <div class="fg"><label>Your name</label><input type="text" placeholder="e.g. Nimal Silva"></div>
+      <div class="fg"><label>Phone number</label><input type="tel" placeholder="07X XXX XXXX"></div>
+    </div>
+    <div class="fg"><label>Parts or service needed</label><input type="text" placeholder="e.g. Honda CB125R brake pads + oil change"></div>
+    <div class="frow">
+      <div class="fg"><label>Bike brand</label>
+        <select><option>Honda</option><option>Yamaha</option><option>Bajaj</option><option>TVS</option><option>Hero</option><option>Other</option></select>
+      </div>
+      <div class="fg"><label>Year</label><input type="text" placeholder="e.g. 2022"></div>
+    </div>
+    <div class="fg"><label>Additional details</label><textarea placeholder="Any extra info to help us give you an accurate quote..."></textarea></div>
+    <button class="sbtn" onclick="sub('q-ok')">Send Quote Request</button>
+    <div class="ok-msg" id="q-ok">✓ Quote request sent! We'll WhatsApp or call you within 2 hours.</div>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<div id="contact" class="page">
+  <div class="sec-title">Contact Us</div>
+  <div class="fwrap" style="margin-bottom:1.5rem">
+    <div class="fg"><label>Your name</label><input type="text" placeholder="Your name"></div>
+    <div class="fg"><label>Message</label><textarea placeholder="Send us a message..."></textarea></div>
+    <button class="sbtn" onclick="sub('c-ok')">Send Message</button>
+    <div class="ok-msg" id="c-ok">✓ Message received! We'll get back to you shortly.</div>
+  </div>
+  <div class="cinfo">
+    <div class="citem">
+      <div class="citem-ico"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+      <div><div class="citem-lbl">Location</div><div class="citem-val">Negombo, Western Province</div></div>
+    </div>
+    <div class="citem">
+      <div class="citem-ico"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.68A2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14.92v2z"/></svg></div>
+      <div><div class="citem-lbl">Phone</div><div class="citem-val">07X XXX XXXX</div></div>
+    </div>
+    <div class="citem">
+      <div class="citem-ico"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></div>
+      <div><div class="citem-lbl">WhatsApp</div><div class="citem-val">Available 8am – 7pm</div></div>
+    </div>
+    <div class="citem">
+      <div class="citem-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div>
+      <div><div class="citem-lbl">Hours</div><div class="citem-val">Mon–Sat: 8am – 7pm</div></div>
+    </div>
+  </div>
+</div>
+
+<footer>© 2024 <span>Shifan Motors</span> — Negombo, Sri Lanka. All rights reserved.</footer>
+
+<script>
+const parts=[
+  {n:"Brake Pad Set",b:"Honda",p:"Rs. 850",s:true,e:"🛞"},
+  {n:"Engine Oil Filter",b:"Yamaha",p:"Rs. 420",s:true,e:"🔧"},
+  {n:"Drive Chain",b:"Bajaj",p:"Rs. 2,200",s:true,e:"⛓️"},
+  {n:"Air Filter",b:"TVS",p:"Rs. 650",s:false,e:"💨"},
+  {n:"Spark Plug NGK",b:"Honda",p:"Rs. 380",s:true,e:"⚡"},
+  {n:"Fork Oil Seal",b:"Yamaha",p:"Rs. 1,100",s:true,e:"🔩"},
+  {n:"Clutch Cable",b:"Honda",p:"Rs. 490",s:true,e:"🪝"},
+  {n:"Headlight Bulb 12V",b:"TVS",p:"Rs. 320",s:true,e:"💡"},
+  {n:"Rear Shock Absorber",b:"Bajaj",p:"Rs. 3,800",s:false,e:"🛠️"},
+  {n:"Battery 12V",b:"Yamaha",p:"Rs. 4,500",s:true,e:"🔋"},
+  {n:"Throttle Cable",b:"Honda",p:"Rs. 560",s:true,e:"🎚️"},
+  {n:"Piston Ring Set",b:"Bajaj",p:"Rs. 1,950",s:true,e:"🔄"},
+];
+function rp(list){
+  document.getElementById('pg').innerHTML=list.map(p=>`
+    <div class="pcard">
+      <div class="pimg">${p.e}</div>
+      <div class="pname">${p.n}</div>
+      <div class="pbrand">${p.b}</div>
+      <span class="pbadge ${p.s?'in-stock':'out-stock'}">${p.s?'In Stock':'Out of Stock'}</span>
+      <div class="pprice">${p.p}</div>
+      <button class="padd" ${p.s?'':'disabled'}>${p.s?'Add to Inquiry':'Unavailable'}</button>
+    </div>`).join('');
+}
+rp(parts);
+function fp(){
+  const q=document.getElementById('ps').value.toLowerCase();
+  const b=document.getElementById('pb').value;
+  rp(parts.filter(p=>(!q||p.n.toLowerCase().includes(q))&&(!b||p.b===b)));
+}
+function go(id,el){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('on'));
+  document.querySelectorAll('.nav-links a').forEach(a=>a.classList.remove('active'));
+  document.getElementById(id).classList.add('on');
+  if(el)el.classList.add('active');
+  window.scrollTo(0,0);
+}
+function sub(id){
+  const el=document.getElementById(id);
+  el.style.display='block';
+  setTimeout(()=>el.style.display='none',4000);
+}
+</script>
+</body>
+</html>
